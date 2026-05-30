@@ -17,8 +17,10 @@ export function SiteSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-52 shrink-0 border-r bg-sidebar md:block">
-      <nav className="sticky top-14 flex flex-col gap-1 p-3">
+    // 사이드바 전체를 화면에 고정(sticky): 스크롤해도 메뉴가 항상 보이고
+    // 높이는 항상 헤더 아래~화면 바닥까지. 메뉴가 길면 자체 스크롤.
+    <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-52 shrink-0 overflow-y-auto border-r border-primary/10 bg-white/70 md:block">
+      <nav className="flex flex-col gap-1 p-3">
         {NAV.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(href + "/");
           return (

@@ -66,6 +66,15 @@
   --color-type-dark: #5a5366;
   --color-type-steel: #5a8ea1;
   --color-type-fairy: #ec8fe6;
+
+  /* TCG Pocket 브랜드 — 네이비 메인 + 골드 포인트 */
+  --color-brand-navy: #1e3a8a;
+  --color-brand-navy-dark: #172e6e;
+  --color-gold: #f5c542;
+  --color-gold-dark: #e0a92e;
+  /* 파스텔 배경 그라데이션 톤 */
+  --color-pastel-blue: #cfe3ff;
+  --color-pastel-lilac: #e2dcfa;
 }
 
 :root {
@@ -75,8 +84,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  /* 포켓볼 빨강 — 모던 게임틱 포인트 컬러 */
-  --primary: oklch(0.585 0.222 27.5);
+  /* TCG Pocket 네이비(딥블루) — 메인 브랜드 컬러 */
+  --primary: oklch(0.42 0.14 258);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -142,10 +151,31 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+  }
+  /* TCG Pocket 톤: 파스텔 그라데이션 + 옅은 포켓볼 패턴 워터마크 */
+  body {
+    @apply text-foreground;
+    background-color: #eef4ff;
+    background-image:
+      radial-gradient(circle at 18% 14%, var(--color-pastel-lilac) 0, transparent 42%),
+      radial-gradient(circle at 86% 8%, var(--color-pastel-blue) 0, transparent 40%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%231e3a8a' stroke-opacity='0.05' stroke-width='1.6'%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Cline x1='6' y1='12' x2='18' y2='12'/%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%231e3a8a' fill-opacity='0.05' stroke='none'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3Cline x1='30' y1='36' x2='42' y2='36'/%3E%3Ccircle cx='36' cy='36' r='1.6' fill='%231e3a8a' fill-opacity='0.05' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-attachment: fixed, fixed, scroll;
+  }
+}
+
+@layer components {
+  /* 골드 물결 섹션 구분 (TCGP 시그니처) */
+  .gold-wave {
+    height: 14px;
+    background:
+      linear-gradient(var(--color-gold), var(--color-gold-dark));
+    clip-path: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%);
+  }
+  /* 콘텐츠 카드 — 흰 배경 + 둥근 + 부드러운 그림자 */
+  .tcg-card {
+    @apply rounded-2xl border border-white/60 bg-card shadow-[0_4px_20px_-6px_rgba(30,58,138,0.18)];
   }
 }

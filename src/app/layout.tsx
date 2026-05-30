@@ -25,9 +25,14 @@ export default function RootLayout({
     <html lang="ko" className={`${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">
         <SiteHeader />
-        <div className="mx-auto flex max-w-7xl">
+        {/* 사이드바는 뷰포트 왼쪽에 붙고 항상 풀하이트, 본문만 중앙 정렬 */}
+        <div className="flex">
           <SiteSidebar />
-          <main className="min-w-0 flex-1 px-4 py-6">{children}</main>
+          <div className="min-w-0 flex-1">
+            <main className="mx-auto w-full max-w-6xl px-4 py-6">
+              {children}
+            </main>
+          </div>
         </div>
       </body>
     </html>

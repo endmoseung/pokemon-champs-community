@@ -9,7 +9,7 @@ export function PokemonCard({ pokemon }: { pokemon: PokemonListItem }) {
   return (
     <Link
       href={`/pokedex/${pokemon.id}`}
-      className="group relative flex flex-col items-center overflow-hidden rounded-2xl border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+      className="tcg-card group relative flex flex-col items-center overflow-hidden p-4 transition-all hover:-translate-y-1 hover:shadow-[0_12px_28px_-10px_rgba(30,58,138,0.35)]"
     >
       {/* 배경 워터마크 번호 */}
       <span className="pointer-events-none absolute -top-2 right-1 select-none text-5xl font-black text-muted/60">
