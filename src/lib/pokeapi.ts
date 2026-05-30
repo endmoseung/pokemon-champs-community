@@ -13,7 +13,21 @@ export interface PokemonListItem {
   id: number;
   name: string;
   types: string[];
+  total: number; // 종족값 합계 (정렬용)
 }
+
+// 세대별 도감 번호 범위
+export const GENERATIONS = [
+  { gen: 1, label: "1세대", start: 1, end: 151 },
+  { gen: 2, label: "2세대", start: 152, end: 251 },
+  { gen: 3, label: "3세대", start: 252, end: 386 },
+  { gen: 4, label: "4세대", start: 387, end: 493 },
+  { gen: 5, label: "5세대", start: 494, end: 649 },
+  { gen: 6, label: "6세대", start: 650, end: 721 },
+  { gen: 7, label: "7세대", start: 722, end: 809 },
+  { gen: 8, label: "8세대", start: 810, end: 905 },
+  { gen: 9, label: "9세대", start: 906, end: 1025 },
+] as const;
 
 export interface PokemonDetail extends PokemonListItem {
   height: number; // decimetre
@@ -41,6 +55,7 @@ export async function getPokemon(idOrName: string | number): Promise<PokemonDeta
     id: d.id,
     name: d.name,
     types: d.types.map((t) => t.type.name),
+    total: d.stats.reduce((sum, s) => sum + s.base_stat, 0),
     height: d.height,
     weight: d.weight,
     stats: d.stats.map((s) => ({ name: s.stat.name, base: s.base_stat })),
@@ -65,6 +80,7 @@ export async function getPokemonRange(
         id: d.id,
         name: d.name,
         types: d.types.map((t) => t.type.name),
+        total: d.stats.reduce((sum, s) => sum + s.base_stat, 0),
       } satisfies PokemonListItem;
     }),
   );
