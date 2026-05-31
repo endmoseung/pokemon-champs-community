@@ -1,14 +1,7 @@
 import Link from "next/link";
+import { LoginButtons } from "@/components/login-buttons";
 
 export const metadata = { title: "로그인 — 포챔K" };
-
-// TODO(supabase-auth): 소셜 버튼 → supabase.auth.signInWithOAuth({ provider }).
-// 실제 인증 연동 전까지는 UI만.
-const PROVIDERS = [
-  { id: "google", label: "Google로 계속하기", bg: "bg-white text-foreground border" },
-  { id: "discord", label: "Discord로 계속하기", bg: "bg-[#5865F2] text-white" },
-  { id: "apple", label: "Apple로 계속하기", bg: "bg-black text-white" },
-];
 
 export default function LoginPage() {
   return (
@@ -24,20 +17,9 @@ export default function LoginPage() {
           소셜 계정으로 간편하게 로그인하세요.
         </p>
 
-        <div className="mt-6 space-y-2.5">
-          {PROVIDERS.map((p) => (
-            <button
-              key={p.id}
-              className={`flex h-11 w-full items-center justify-center rounded-xl text-sm font-semibold transition hover:opacity-90 ${p.bg}`}
-            >
-              {p.label}
-            </button>
-          ))}
+        <div className="mt-6">
+          <LoginButtons />
         </div>
-
-        <p className="mt-6 text-xs text-muted-foreground">
-          * 실제 로그인은 인증 연동 후 활성화됩니다.
-        </p>
 
         <Link
           href="/"

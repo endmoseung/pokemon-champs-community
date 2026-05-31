@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Input } from "@/components/ui/input";
+import { HeaderAuth } from "@/components/header-auth";
 
 // TCG Pocket 네이비 헤더 + 골드 하단 라인
-export function SiteHeader() {
+export async function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 bg-primary text-primary-foreground shadow-md">
       {/* 골드 하단 액센트 라인 (TCGP 시그니처) */}
@@ -28,12 +29,7 @@ export function SiteHeader() {
           />
         </div>
 
-        <Link
-          href="/login"
-          className="rounded-md bg-white/15 px-3 py-1.5 text-sm font-medium hover:bg-white/25"
-        >
-          로그인
-        </Link>
+        <HeaderAuth />
       </div>
     </header>
   );
